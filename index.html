@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>圣诞小屋</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0807; }
+    body { color: #f6e9d3; font: 14px/1.4 "Microsoft YaHei UI", "PingFang SC", sans-serif; user-select: none; }
+    canvas { position: fixed; inset: 0; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    header { position: fixed; left: 32px; top: 26px; pointer-events: none; text-shadow: 0 1px 3px #000c, 0 0 14px #000a; }
+    header h1 { margin: 0; font: 500 30px/1.3 "Songti SC", "SimSun", serif; letter-spacing: 5px; }
+    header p { margin: 4px 0 0; color: #e8d3b0cc; font-size: 13px; }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+    nav { position: fixed; right: 26px; top: 26px; display: grid; gap: 10px; }
+    nav button { width: 42px; height: 42px; border-radius: 50%; background: #14100dc4; font-size: 19px; line-height: 1; }
+    nav button:hover, #hang button:hover { background: #3a2a1ed9; }
+    #panel { position: fixed; left: 32px; bottom: 28px; width: 268px; padding: 16px 18px 14px; border-radius: 16px; background: #14100dc4; }
+    .row { display: flex; align-items: center; margin-bottom: 11px; }
+    .row:last-child { margin-bottom: 2px; }
+    .row > span { width: 44px; color: #d9c29dcc; }
+    .set { display: flex; flex: 1; padding: 3px; border-radius: 9px; background: #00000059; }
+    .set button { flex: 1; height: 27px; border-radius: 7px; color: #e8d6b8b3; }
+    .set button.on { background: #e9b566; color: #24160a; font-weight: 600; }
+    input { flex: 1; min-width: 0; accent-color: #e9b566; }
+    #hang { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 8px; }
+    #hang button { height: 44px; padding: 0 20px; border-radius: 22px; background: #14100dc4; }
+    #hang i { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 50%; vertical-align: -1px; }
+    @media (max-width: 900px) { #hang { left: auto; right: 26px; transform: none; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header><h1>圣诞小屋</h1><p>拖动环绕，滚轮缩放，饰品可以直接拖到别处</p></header>
+  <nav>
+    <button id="home" title="回到正面">⌂</button>
+    <button id="near" title="靠近">＋</button>
+    <button id="far" title="远离">－</button>
+  </nav>
+  <div id="hang">
+    <button data-hang="ball"><i style="background:#c4202a"></i>玻璃球</button>
+    <button data-hang="bell"><i style="background:#cf7a3e"></i>铜铃</button>
+    <button data-hang="letter"><i style="background:#e6cd9f"></i>火漆信</button>
+  </div>
+  <section id="panel">
+    <div class="row"><span>灯串</span><div class="set"><button data-lamps="warm" class="on">暖白</button><button data-lamps="colour">彩色</button><button data-lamps="off">关</button></div></div>
+    <div class="row"><span>亮度</span><input id="level" type="range" min="0.1" max="1" step="0.01" value="0.6"></div>
+    <div class="row"><span>炉火</span><div class="set"><button data-fire="1" class="on">点燃</button><button data-fire="0">熄灭</button></div></div>
+    <div class="row"><span>光追</span><div class="set"><button data-trace="on" class="on">开</button><button data-trace="off">关</button></div></div>
+  </section>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

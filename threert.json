@@ -1,0 +1,17 @@
+{
+  "name": "Christmas Cabin RT",
+  "id": "app.threert.christmascabin",
+  "version": "1.0.0",
+  "build": 1,
+  "description": "A Christmas tree in a log cabin, lit while it runs. Hang ornaments, change the lamps, put out the fire.",
+  "entry": "src/main.ts",
+  "html": "index.html",
+  "assets": "src/assets",
+  "renderer": "hybrid",
+  "hybrid": { "quality": "high", "effects": "world", "maxShadowLights": 11, "renderScale": 0.5 },
+  "resolution": 1080,
+  "poster": "docs/cover.jpg",
+  "input": {
+    "keyboard": { "needs": ["input.pointer"] }
+  }
+}
